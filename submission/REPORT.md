@@ -12,7 +12,7 @@ Model: Qwen3-1.7B (BF16 tải từ `unsloth/Qwen3-1.7B-GGUF`, sha256 đã kiểm
 | Bản quant khuyến nghị | [điền tên file] | `results/quant.json` |
 | Số slot (-np) | [điền] | `results/sweep.json` |
 | Knee dưới SLO (req/s) | [điền] | `results/sweep.json` |
-| SLO đã ghi trước khi đo | TTFT p95 ≤ [điền] s · ITL ≤ [điền] ms | |
+| SLO đã ghi trước khi đo | TTFT p95 ≤ 2 s · ITL ≤ 100 ms | commit trước khi chạy `4_sweep.py` |
 
 ## 1 · KV calculator
 
@@ -106,15 +106,54 @@ Khi prompt chỉ bỏ bớt một đoạn, reuse 256 dịch được các đoạ
 
 ## 3 · Quant ladder và gate
 
-Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): [điền ba ngưỡng và một câu lý do]
+Ngưỡng (ghi trong `submission/gate.json` lúc 17:31:59, commit `fd57ec6`, trước khi đo lúc 17:33:22):
+- Cửa 1: mean KLD ≤ 0,10 và trùng token đầu ≥ 85 %.
+- Cửa 3: điểm tiếng Việt tụt ≤ 5 điểm % so với BF16, tức tối đa 1/30 câu.
 
-[điền: bảng kích thước, tg t/s ± độ lệch, pp t/s, mean KLD, same-top %, điểm tiếng Việt, qua/trượt gate. Quant tăng tốc pha nào, không tăng tốc pha nào?]
+Lý do: model 1.7B và văn bản KLD tự sinh nên ngưỡng cửa 1 nới hơn ví dụ của đề (0,05 / 90 %). Cửa 3 là cửa đo việc thật, nên giữ chặt.
+
+Base logits tự tính từ Qwen3-1.7B-BF16 (`llama-perplexity --kl-divergence-base`, `-c 512`, 8 chunk). Mọi bản đo cùng `-c` và cùng số chunk. Tốc độ đo bằng `llama-bench` pp512 / tg128, lặp 5 lần, ghi mean ± stddev. Điểm tiếng Việt là 30 task, greedy, so với bản lớn nhất (BF16).
+
+| Bản | GiB | tg128 t/s | pp512 t/s | mean KLD | KLD p99 | top-1 % | PPL / base | VN /30 | Tụt so BF16 | Cửa 1 | Cửa 3 | Gate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-1.7B-Q4_K_M | 1.03 | 96.6 ± 0.5 | 1306 ± 6 | 0.0352 | 0.393 | 87.21 | 1.012 | 17 | **10,0 điểm** | qua | **trượt** | **trượt** |
+| Qwen3-1.7B-Q8_0 | 1.71 | 65.9 ± 0.1 | 1360 ± 5 | 0.0006 | 0.006 | 98.38 | 1.002 | 22 | −6,7 (hơn BF16) | qua | qua | **qua** |
+| Qwen3-1.7B-BF16 | 3.21 | 37.3 ± 0.2 | 1415 ± 4 | 0 (base) | 0.00004 | 100.00 | 1.001 | 20 | 0 (tham chiếu) | qua | qua | qua |
+
+**Quant tăng tốc decode, không tăng tốc prefill.**
+- *Decode (tg128):* 37,3 → 65,9 → 96,6 t/s, tức Q8_0 nhanh gấp 1,77 lần và Q4_K_M gấp 2,59 lần so với BF16. Decode bị giới hạn bởi băng thông bộ nhớ: mỗi token phải đọc lại toàn bộ trọng số, nên file nhỏ hơn thì nhanh hơn gần tỉ lệ với kích thước.
+- *Prefill (pp512):* 1415 → 1360 → 1306 t/s, nghĩa là bản quant còn chậm hơn BF16 khoảng 4–8 %. Prefill bị giới hạn bởi sức tính (nhân ma trận theo lô), và bản quant còn phải giải nén trọng số. Chênh này lớn hơn nhiều so với độ lệch chuẩn (4–6 t/s), nên là chênh thật, không phải nhiễu.
+- Hệ quả cho Trợ lý Vận hành: prompt 3k token đã nằm trong cache (§2), nên phần lớn thời gian của mỗi lượt là decode. Quant có giúp, nhưng chỉ khi qua được gate.
+
+**Gate:**
+- Q4_K_M qua cửa 1: KLD 0,035 ≤ 0,10 và top-1 87,2 % ≥ 85 %.
+- Nhưng Q4_K_M **trượt cửa 3**: chỉ được 17/30 câu so với 20/30 của BF16, tụt 10 điểm, gấp đôi ngưỡng 5 điểm. Cửa 1 cho thấy phân phối gần với BF16, nhưng đuôi KLD (p99 0,39) đủ để đổi đáp án ở các câu tiếng Việt cần chính xác.
+- Q8_0 gần như không khác BF16: KLD 0,0006, top-1 98,4 %.
+- Q8_0 được 22/30, hơn BF16 2 câu. Đây là nhiễu của 30 câu greedy, không có nghĩa Q8_0 "giỏi hơn".
+- **Kết luận: không ship Q4_K_M dù nó nhanh hơn Q8_0 47 % ở decode. Bản khuyến nghị là Qwen3-1.7B-Q8_0.**
 
 ![Quant ladder](../results/quant.svg)
 
 ## 4 · Knee
 
-[điền: p95 TTFT theo rate cho từng -np, knee của từng đường, đổi lại ITL thế nào khi thêm slot.]
+### SLO và dự đoán (viết trước khi đo, 08/12/2026)
+
+**SLO:** TTFT p95 ≤ 2 s và ITL ≤ 100 ms, theo mặc định của đề. Trợ lý trả lời tài xế đang lái xe nên chữ đầu phải hiện trong 2 s. 100 ms/token vẫn nhanh hơn tốc độ đọc.
+
+**Thiết lập:**
+- Model: Qwen3-1.7B-Q8_0, là bản rẻ nhất qua gate ở §3. Q4_K_M trượt nên không đo.
+- Tải: open-loop Poisson, 20 request mỗi mức, cùng seed 22 cho mọi mức.
+- Mỗi request: prompt ~3k token với prefix chung đã warm-up vào mọi slot, sinh 32 token (`ignore_eos`).
+- `-c = 4096 × -np`, đo ở `-np` 1, 2, 4.
+
+**Dự đoán:**
+- Prefix đã nằm trong cache, nên mỗi request chủ yếu là decode 32 token ở ~60 t/s, tức khoảng 0,6 s. Một slot phục vụ được ~1,5 req/s.
+- GPU M3 Pro lớn hơn M4 Air của GV, nên nhóm đoán còn dư sức tính cho decode theo lô. **`-np 4` sẽ cho knee cao nhất, khoảng 3–4 req/s.** `-np 2` đứng thứ hai, `-np 1` thấp nhất (~1,5–2 req/s).
+- Cái giá của việc thêm slot là ITL tăng từ ~15 ms (`-np 1`) lên ~30–40 ms (`-np 4`), vẫn dưới SLO 100 ms.
+
+### Kết quả đo
+
+[điền: p95 TTFT theo rate cho từng -np, knee của từng đường, ITL khi thêm slot, so với dự đoán.]
 
 ![Knee](../results/sweep.svg)
 
