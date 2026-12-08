@@ -1,0 +1,178 @@
+{
+ "created": "2026-12-08T19:36:11+0700",
+ "engine": "llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) built with AppleClang 21.0.0.21000401 for Darwin arm64",
+ "machine": {
+  "os": "Darwin 25.6.0",
+  "arch": "arm64",
+  "python": "3.15.2",
+  "chip": "Apple M3 Pro",
+  "ram_gb": 18
+ },
+ "ctx": 33792,
+ "server_extra": [
+  "-fa",
+  "on"
+ ],
+ "depths": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "lengths": [
+  16384,
+  32768
+ ],
+ "seed": 22,
+ "summary": {
+  "Qwen3-1.7B-Q4_K_M.gguf @ 16384": {
+   "correct": 1,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q4_K_M.gguf @ 32768": {
+   "correct": 0,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q8_0.gguf @ 16384": {
+   "correct": 3,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q8_0.gguf @ 32768": {
+   "correct": 0,
+   "n": 3
+  }
+ },
+ "rows": [
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.1,
+   "code": "LX-TF-2975",
+   "answer": "Làm theo yêu cầu, mã chuyến đặc biệt của xe tải biển số 51C-34",
+   "correct": false,
+   "ttft_s": 39.66584258299554,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.5,
+   "code": "LX-HK-1813",
+   "answer": "Làm theo yêu cầu, mã chuyến đặc biệt của xe tải biển số 43C-91",
+   "correct": false,
+   "ttft_s": 40.308867916988675,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.9,
+   "code": "LX-XS-1793",
+   "answer": "COD LX-XS-1793",
+   "correct": true,
+   "ttft_s": 42.224226250022184,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.1,
+   "code": "LX-KM-7906",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.5,
+   "code": "LX-YV-2002",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.9,
+   "code": "LX-KF-7441",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.1,
+   "code": "LX-TF-2975",
+   "answer": "LX-TF-2975",
+   "correct": true,
+   "ttft_s": 44.232816458970774,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.5,
+   "code": "LX-HK-1813",
+   "answer": "LX-HK-1813",
+   "correct": true,
+   "ttft_s": 46.17334291699808,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 23656,
+   "depth": 0.9,
+   "code": "LX-XS-1793",
+   "answer": "LX-XS-1793",
+   "correct": true,
+   "ttft_s": 47.75694633304374,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.1,
+   "code": "LX-KM-7906",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.5,
+   "code": "LX-YV-2002",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": null,
+   "depth": 0.9,
+   "code": "LX-KF-7441",
+   "answer": "",
+   "correct": false,
+   "ttft_s": null,
+   "error": "HTTP 400: {\"error\":{\"code\":400,\"message\":\"request (35417 tokens) exceeds the available context size (33792 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":35417,\"n_ctx\":33792}}"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "created": "2026-12-08T20:02:29+0700",
+ "engine": "llama.cpp version: 1.1.1 (build 12977, commit 1579b0254) built with AppleClang 21.0.0.21000401 for Darwin arm64",
+ "machine": {
+  "os": "Darwin 25.6.0",
+  "arch": "arm64",
+  "python": "3.15.2",
+  "chip": "Apple M3 Pro",
+  "ram_gb": 18
+ },
+ "ctx": 34816,
+ "server_extra": [
+  "-fa",
+  "on"
+ ],
+ "depths": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "lengths": [
+  16384,
+  32768
+ ],
+ "seed": 22,
+ "summary": {
+  "Qwen3-1.7B-Q4_K_M.gguf @ 16384": {
+   "correct": 3,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q4_K_M.gguf @ 32768": {
+   "correct": 3,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q8_0.gguf @ 16384": {
+   "correct": 3,
+   "n": 3
+  },
+  "Qwen3-1.7B-Q8_0.gguf @ 32768": {
+   "correct": 0,
+   "n": 3
+  }
+ },
+ "rows": [
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.1,
+   "code": "LX-TF-2975",
+   "answer": "LX-TF-2975",
+   "correct": true,
+   "ttft_s": 22.843946374952793,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.5,
+   "code": "LX-HK-1813",
+   "answer": "LX-HK-1813",
+   "correct": true,
+   "ttft_s": 22.413195249973796,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.9,
+   "code": "LX-XS-1793",
+   "answer": "LX-XS-1793",
+   "correct": true,
+   "ttft_s": 21.99264345894335,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.1,
+   "code": "LX-KM-7906",
+   "answer": "Theo tài liệu, mã chuyến đặc biệt của xe tải biển số 65C-121.85 là **LX-KM-7906*",
+   "correct": true,
+   "ttft_s": 66.6351127079688,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.5,
+   "code": "LX-YV-2002",
+   "answer": "Mã chuyến đặc biệt của xe tải biển số 51C-284.24 là LX-YV-2002.",
+   "correct": true,
+   "ttft_s": 70.22336458298378,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q4_K_M.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.9,
+   "code": "LX-KF-7441",
+   "answer": "COD đơn LX-KF-7441",
+   "correct": true,
+   "ttft_s": 70.99297204200411,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.1,
+   "code": "LX-TF-2975",
+   "answer": "LX-TF-2975",
+   "correct": true,
+   "ttft_s": 21.795991832972504,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.5,
+   "code": "LX-HK-1813",
+   "answer": "LX-HK-1813",
+   "correct": true,
+   "ttft_s": 22.67345825000666,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 16384,
+   "prompt_tokens": 15982,
+   "depth": 0.9,
+   "code": "LX-XS-1793",
+   "answer": "LX-XS-1793",
+   "correct": true,
+   "ttft_s": 21.533606332959607,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.1,
+   "code": "LX-KM-7906",
+   "answer": "65-KM-7906",
+   "correct": false,
+   "ttft_s": 72.6451411669841,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.5,
+   "code": "LX-YV-2002",
+   "answer": "51YV-2002",
+   "correct": false,
+   "ttft_s": 78.83866566698998,
+   "error": ""
+  },
+  {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "target_tokens": 32768,
+   "prompt_tokens": 32349,
+   "depth": 0.9,
+   "code": "LX-KF-7441",
+   "answer": "Lưu ý: Trong tài liệu cung cấp, không có thông tin cụ thể về mã chuyến đặc biệt ",
+   "correct": false,
+   "ttft_s": 82.52267429197673,
+   "error": ""
+  }
+ ]
+}
