@@ -72,7 +72,35 @@ Nhóm sẽ đọc `timings.cache_n` và `timings.prompt_n` của từng lượt 
 
 ### Kết quả đo
 
-[điền: TTFT trung vị của A, B (reuse 0), B (reuse 256) và cache_n / prompt_n; dự đoán đúng hay sai ở điểm nào, vì sao.]
+Qwen3-1.7B-Q4_K_M, `-np 1`, `--n-predict 8`, 20 lượt mỗi biến thể (`results/prompt_order.json`):
+
+| Biến thể | TTFT trung vị | TTFT min–max (lượt 2–20) | `prompt_n` trung vị | `cache_n` trung vị |
+|---|---|---|---|---|
+| A · reuse 0 | **73 ms** | 70–80 ms | 42,5 | 2.990 |
+| B · reuse 0 | **2709 ms** | 2654–2750 ms | 3.018,5 | 14 |
+| B · reuse 256 | **2654 ms** | 2641–3351 ms | 3.018,5 | 14 |
+
+**Đọc `cache_n` và `prompt_n`:**
+- **A:** mỗi lượt lấy 2.990 token từ cache và chỉ tính lại khoảng 42 token (giờ và câu hỏi).
+- **B (cả hai biến thể):** chỉ lấy được 14 token từ cache, tức các token đứng trước giờ. Hơn 3.000 token còn lại phải prefill lại từ đầu.
+- **Tốc độ prefill lạnh:** khoảng 3.018 token / 2,7 s ≈ 1.110 token/s trên GPU M3 Pro.
+- **Kết quả:** B chậm hơn A khoảng **37 lần** (2709 / 73).
+
+**So với dự đoán:**
+- *Đúng:* A dưới 150 ms. B mất 2–3 s, và `cache_n` của B chỉ vài chục token.
+- *Đúng:* `--cache-reuse 256` **không** cứu được B: `cache_n` vẫn 14, `prompt_n` vẫn khoảng 3.018. TTFT trung vị 2654 so với 2709 ms chỉ là nhiễu (lượt chậm nhất 3351 ms), không phải hiệu ứng của cache. Lý do: trong b12977, vòng reuse chỉ bỏ qua token thừa nằm trong cache, không bỏ qua token mới của prompt. Token giờ trong B là token mới ở vị trí đầu, nên chặn mọi khớp phía sau.
+- *Sai:* tỉ lệ B/A là 37 lần chứ không phải 15–30 lần. Nhóm ước đúng tốc độ prefill (~1.100 token/s), nhưng ước A chậm hơn thực tế: 42 token cộng 8 token decode chỉ mất 73 ms.
+
+**Trim demo (tuỳ chọn):** prompt mới *bỏ bớt* một ghi chú ở đầu thay vì đổi một token.
+
+| `--cache-reuse` | Request | TTFT | `prompt_n` | `cache_n` |
+|---|---|---|---|---|
+| 0 | cũ: có ghi chú ở đầu | 2946 ms | 3.052 | 0 |
+| 0 | mới: bỏ ghi chú | 2636 ms | 3.000 | 3 |
+| 256 | cũ: có ghi chú ở đầu | 2655 ms | 3.052 | 0 |
+| 256 | mới: bỏ ghi chú | **119 ms** | 1 | 3.002 |
+
+Khi prompt chỉ bỏ bớt một đoạn, reuse 256 dịch được các đoạn ≥ 256 token còn lại trong cache. TTFT giảm từ 2636 xuống 119 ms, đúng như dự đoán. Bài học cho Trợ lý Vận hành: **mọi thứ thay đổi theo lượt (giờ, câu hỏi) phải nằm ở cuối prompt.** `--cache-reuse` chỉ giúp khi cắt bớt lịch sử, không thay được việc đặt khối cố định ở đầu.
 
 ![TTFT theo lượt](../results/prompt_order.svg)
 
