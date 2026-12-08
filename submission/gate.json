@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.10,
+ "min_same_top_pct": 85,
+ "max_vi_drop_pts": 5,
+ "why": "Model 1.7B và văn bản KLD tự sinh nên nới hơn ví dụ của đề (0,05 / 90 %); 30 câu tiếng Việt chỉ đủ thấy chênh lệch lớn nên cho tụt tối đa 5 điểm % (tức tối đa 1/30 câu, vì mỗi câu là 3,33 điểm) so với BF16."
 }
